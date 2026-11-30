@@ -660,3 +660,22 @@ h2 em{font:500 clamp(38px,4vw,70px)/1.1 var(--serif);color:var(--olive);letter-s
   border-radius:2px;
 }
 .contact-form-shell .check-consent input:focus-visible{outline-offset:2px}
+
+
+/* Contact submission confirmation — same editorial palette as the existing form. */
+.contact-success{border-top:3px solid var(--olive);padding-top:clamp(22px,3vw,34px);scroll-margin-top:90px;animation:contact-success-enter .35s ease-out both;outline-offset:7px}
+.contact-success:focus{outline:2px solid var(--olive)}
+.contact-success-top{display:flex;align-items:center;gap:18px;margin-bottom:25px}
+.contact-success-icon{display:grid;place-items:center;flex:0 0 70px;width:70px;height:70px;border-radius:50%;background:var(--accent-soft);color:var(--ink);border:1px solid #c5d5a5}
+.contact-success-kicker{font:600 10px/1.8 var(--mono);letter-spacing:1px;color:#526b37}
+.contact-success-kicker strong{font-weight:700;color:var(--ink)}
+.contact-success h3{font:700 clamp(27px,3vw,43px)/1.12 var(--display);letter-spacing:-.05em;margin:0 0 16px;color:var(--ink);overflow-wrap:break-word}
+.contact-success p{font-size:14px;line-height:1.75;color:#43594c;margin:0}
+.contact-success-next{margin:28px 0;padding:24px 0;border-block:1px solid #ced9cd}
+.contact-success-next h4{font:700 11px/1.5 var(--mono);letter-spacing:.8px;text-transform:uppercase;margin:0 0 17px;color:var(--ink)}
+.contact-success-next ol{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.contact-success-next li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:baseline}
+.contact-success-next li>span{font:700 11px/1.5 var(--mono);color:#526b37}
+.contact-success .button{max-width:100%;min-width:0}
+@keyframes contact-success-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.contact-success{animation:none}}

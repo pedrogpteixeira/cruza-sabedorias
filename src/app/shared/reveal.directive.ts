@@ -1,14 +1,18 @@
-import { Directive, ElementRef, OnDestroy, OnInit, inject } from '@angular/core';
+import { afterNextRender, Directive, ElementRef, OnDestroy, inject } from '@angular/core';
 
 /** Nonessential entrance motion; content stays visible when IntersectionObserver is unavailable. */
 @Directive({ selector: '[csReveal]', standalone: true })
-export class RevealDirective implements OnInit, OnDestroy {
+export class RevealDirective implements OnDestroy {
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef);
   private observer: IntersectionObserver | null = null;
 
-  ngOnInit(): void {
+  constructor() { afterNextRender(() => this.observe()); }
+
+  private observe(): void {
     const node = this.element.nativeElement;
     if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Avoid hiding already visible prerendered content on hydration.
+    if (node.getBoundingClientRect().top < window.innerHeight) return;
     node.classList.add('is-reveal');
     this.observer = new IntersectionObserver(entries => {
       for (const entry of entries) {

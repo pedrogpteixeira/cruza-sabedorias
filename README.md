@@ -6,8 +6,10 @@ Landing page Angular autónoma, em português de Portugal, construída de raiz a
 
 Requisitos: Node.js `22.22.3+`, `24.15.0+` ou `26+`, npm.
 
+Na primeira atualização para SSG, executar `npm install` para instalar `@angular/platform-server` e `@angular/ssr` e atualizar o `package-lock.json`. Guardar o lockfile atualizado no Git. Nas instalações seguintes, usar `npm ci`.
+
 ```bash
-npm ci
+npm install
 npm start
 ```
 
@@ -17,11 +19,12 @@ O servidor de desenvolvimento ficará disponível no endereço indicado pela CLI
 
 ```bash
 npm run check
-npm run test:forms
+npm run check:server
+npm test
 npm run build
 ```
 
-A build de produção é gerada em `dist/cruza-sabedorias/browser/`.
+A build de produção é gerada em `dist/cruza-sabedorias/browser/`. A homepage é pré-renderizada pelo Angular durante a build (SSG), com hidratação no browser; o servidor de desenvolvimento continua a utilizar CSR. A Netlify serve apenas os ficheiros estáticos. O script `scripts/verify-prerender.mjs` impede a publicação de HTML vazio/incompleto e remove o shell CSR alternativo.
 
 ## Estrutura
 
@@ -31,7 +34,7 @@ A build de produção é gerada em `dist/cruza-sabedorias/browser/`.
 - `src/app/features/contact.*`: formulário reativo com validações.
 - `src/app/features/contact-form.ts`: serialização e submissão para Netlify Forms.
 - `public/netlify-forms.html`: formulário estático para a deteção automática da Netlify.
-- `public/_redirects`: fallback da SPA.
+- `public/_redirects` e `public/404.html`: resposta 404 para caminhos inexistentes (a navegação da homepage utiliza âncoras).
 - `netlify.toml`: build e cabeçalhos de segurança.
 
 ## Netlify
@@ -47,7 +50,7 @@ Em localhost o envio é **intencionalmente bloqueado** com mensagem clara no env
 
 ## Conteúdo recuperado e limites
 
-O site antigo em `https://desafiounico.pt/` foi consultado através dos resultados indexados de pesquisa porque o servidor respondeu com HTTP 502 à leitura direta. Serviços confirmados por indexação:
+A versão atual do projeto apresenta os seguintes serviços, com base no conteúdo editorial já integrado:
 
 1. Contabilidade e Fiscalidade
 2. IRS, IRC e Apoio a Recibos Verdes
@@ -58,10 +61,8 @@ O site antigo em `https://desafiounico.pt/` foi consultado através dos resultad
 
 Dados profissionais no site original indexado: **Fernando Manuel de Lima Oliveira e Silva, Contabilista Certificado, n.º CC 80496**. Confirmar com o cliente antes de publicação final.
 
-Não foram comprovados contactos oficiais, morada, antiguidade, número de clientes, avaliações ou preços — por esse motivo esses dados **não foram inventados**. O formulário permite pedir contacto.
+A página apresenta os emails profissionais da equipa. Não foram confirmados email geral, telefone, morada, antiguidade, número de clientes, avaliações ou preços; esses dados não foram adicionados. O formulário permite pedir contacto.
 
-- Fonte indexada: https://desafiounico.pt/
-- Fonte indexada de serviços e informação profissional: https://desafiounico.pt/index.php/category/uncategorized/
 
 ## Antes de publicar em produção
 
@@ -86,7 +87,7 @@ Layout editorial responsivo, sem bibliotecas de animação externas, animação 
 
 ### SEO e domínio correto
 
-O `netlify.toml` executa `npm run build && node scripts/finalize-seo.mjs`. Por defeito, o site permanece `noindex` (ideal para apresentação do protótipo) e publica `robots.txt` com `Disallow: /`.
+O `netlify.toml` executa `npm run build`, que já inclui a verificação do formulário Netlify e a finalização SEO. Por defeito, o site permanece `noindex` (ideal para apresentação do protótipo) e publica `robots.txt` com `Disallow: /`.
 
 Quando o cliente confirmar o **domínio oficial** (não utilizar o domínio anterior de outra empresa), define a variável de ambiente `PUBLIC_SITE_URL` em Netlify como `https://dominio-oficial.pt` e faz novo deploy. O script irá então:
 
@@ -96,6 +97,29 @@ Quando o cliente confirmar o **domínio oficial** (não utilizar o domínio ante
 
 O PNG Open Graph está em `public/brand-social.png`. A configuração `PUBLIC_SITE_URL` só deve ser ativada em produção após confirmação do domínio e revisão dos dados.
 
-Para validar localmente após a build: `node scripts/finalize-seo.mjs` (por defeito noindex).
+Para validar os cenários SEO sem build Angular: `npm run test:seo`. O processo de finalização também pode ser repetido com `node scripts/finalize-seo.mjs` sem duplicar metadados gerados.
 
 **Nota:** antes do deploy, rever os emails, informação legal e privacidade com o cliente. Em Netlify Forms, configurar as notificações de submissão no painel, separadamente do envio dos dados.
+
+
+## Ligação ao domínio e Google Search Console
+
+1. Confirmar o domínio e a URL do projeto Netlify com o cliente. Os emails da equipa usam `cruzasabedorias.pt`, mas a propriedade e o domínio público devem ser confirmados.
+2. Guardar os registos da zona DNS atual, confirmar os nameservers autoritativos e verificar se existem serviços de email, webmail, cPanel, calendários ou contactos dependentes do domínio principal. Confirmar os endereços alternativos antes de mudar o DNS do website.
+3. Adicionar o domínio em Domain management / Production domains na Netlify. Manter o DNS externo e os nameservers atuais. Não ativar Netlify DNS sem uma migração planeada da zona completa.
+4. Usar os valores indicados pelo painel Netlify. Para a rede standard, se não houver ALIAS/ANAME, o registo A do domínio principal aponta para `75.2.60.5` e o CNAME de `www` aponta para o subdomínio `.netlify.app` real do projeto. Não alterar os registos MX, DKIM, DMARC e os subdomínios de email. Rever dependências SPF (+a), SRV e configurações dos clientes de email com o fornecedor.
+5. Definir `PUBLIC_SITE_URL` com a origem HTTPS exata do domínio principal escolhido na Netlify (com ou sem `www`), e publicar novamente. Esperar pela emissão do certificado e verificar HTTPS nos dois endereços.
+6. Verificar a resposta HTTP 200 da homepage, `robots.txt`, `sitemap.xml`, favicon e imagem social. Testar um caminho inexistente (404) e uma submissão fictícia do formulário, incluindo a receção da notificação. Validar também entrada e saída do webmail.
+7. Criar propriedade de domínio no Google Search Console, adicionar apenas o TXT de verificação fornecido pelo Google, submeter o sitemap e testar/solicitar a indexação da homepage. As secções por âncora não são páginas independentes e não entram no sitemap.
+8. Rever a informação de privacidade antes da recolha real de dados. A criação do perfil LinkedIn e Google Business Profile, se elegível, depende dos dados e acessos confirmados pelo cliente.
+
+Referências: https://docs.netlify.com/manage/domains/configure-domains/configure-external-dns/ e https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap.
+
+
+## Confirmação de envio
+
+O formulário apresenta um cartão de confirmação persistente após uma resposta HTTP de sucesso, com próximos passos, foco/scroll e botão para iniciar novo pedido. Em caso de erro, conserva os dados. O nome `cruza-contactos`, os campos e a integração Netlify mantêm-se. Validar o fluxo e as notificações com uma submissão fictícia no deployment.
+
+## Validação desta atualização
+
+Os testes de formulários, SEO e do verificador SSG (16 no total), o TypeScript browser e a compilação dos templates passaram. A compilação real SSG, o lockfile atualizado, a hidratação e o teste interativo ficam por confirmar localmente: o ambiente de edição utiliza Node 22.16.0 e não consegue aceder ao registo npm. Executar `npm install` antes dos restantes comandos; não publicar sem validar a build.

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, isDevMode, input, effect, signal } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, Injector, PLATFORM_ID, inject, isDevMode, input, effect, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ReactiveFormsModule, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { contactSubjects } from '../data/content';
 import { encodeContact, sendContact } from './contact-form';
@@ -17,7 +18,12 @@ export class ContactComponent {
   readonly submitted = signal(false);
   readonly success = signal(false);
   readonly status = signal('');
-  readonly localPreview = isDevMode() || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  get localPreview(): boolean {
+    return !this.browser || isDevMode() || ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
+  }
   private readonly fb = inject(NonNullableFormBuilder);
 
   readonly form = this.fb.group({
@@ -39,7 +45,7 @@ export class ContactComponent {
   }
 
   async submit(): Promise<void> {
-    if (this.sending()) return;
+    if (this.sending() || this.success()) return;
     this.submitted.set(true);
     this.success.set(false);
     this.status.set('');
@@ -60,11 +66,34 @@ export class ContactComponent {
     try {
       await sendContact(encodeContact(this.form.getRawValue()));
       this.success.set(true);
-      this.status.set('Pedido enviado. Obrigado pelo contacto!');
-      this.form.reset({name: '', email: '', phone: '', profile: 'Empresa', service: this.interest() || 'Contabilidade e Fiscalidade', message: '', consent: false, 'bot-field': ''});
-      this.submitted.set(false);
+      this.resetForm();
+      this.focusAfterRender('.contact-success');
     } catch (error) {
       this.status.set(error instanceof Error ? error.message : 'Ocorreu um erro no envio. Tente novamente.');
     } finally { this.sending.set(false); }
+  }
+
+  startNewRequest(): void {
+    if (this.sending() || !this.success()) return;
+    this.success.set(false);
+    this.status.set('');
+    this.resetForm();
+    this.focusAfterRender('input[name="name"]');
+  }
+
+  private resetForm(): void {
+    const interest = this.interest();
+    this.form.reset({name: '', email: '', phone: '', profile: 'Empresa', service: this.subjects.includes(interest) ? interest : 'Contabilidade e Fiscalidade', message: '', consent: false, 'bot-field': ''});
+    this.submitted.set(false);
+  }
+
+  private focusAfterRender(selector: string): void {
+    if (!this.browser) return;
+    afterNextRender(() => {
+      const target = this.host.nativeElement.querySelector<HTMLElement>(selector);
+      if (!target) return;
+      target.focus({preventScroll: true});
+      target.scrollIntoView({block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    }, {injector: this.injector});
   }
 }
