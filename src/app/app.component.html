@@ -9,15 +9,15 @@
     <a href="#para-quem" (click)="closeMenu()">Para quem</a>
     <a href="#equipa" (click)="closeMenu()">Equipa</a>
     <a href="#metodo" (click)="closeMenu()">A nossa abordagem</a>
-    <a class="mobile-contact" href="#contacto" (click)="closeMenu()">Falar connosco <span aria-hidden="true">↗</span></a>
+    <a class="mobile-contact" href="#contacto" (click)="closeMenu()">Falar connosco</a>
   </nav>
-  <a class="header-cta" href="#contacto">Pedir contacto <span aria-hidden="true">↗</span></a>
+  <a class="header-cta" href="#contacto">Pedir contacto</a>
   <button class="menu-button" type="button" (click)="menuOpen.set(!menuOpen())" [attr.aria-expanded]="menuOpen()" aria-controls="menu-principal" [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'">
     <span></span><span></span>
   </button>
 </header>
 
-<a class="mobile-quick-contact" href="#contacto" aria-label="Pedir contacto à Cruza Sabedorias"><span>Falar com a equipa</span><span aria-hidden="true">↗</span></a>
+<a class="mobile-quick-contact" href="#contacto" aria-label="Pedir contacto à Cruza Sabedorias"><span>Falar com a equipa</span></a>
 
 <main id="conteudo">
   <section class="hero" id="inicio" aria-labelledby="hero-title">
@@ -27,8 +27,8 @@
         <h1 id="hero-title">Os números<br>contam.<br><em>Nós damos-lhes</em><br>direção<span class="title-period">.</span></h1>
         <p>Contabilidade, fiscalidade e gestão financeira com uma visão mais clara do que realmente importa: as pessoas e as decisões por trás de cada negócio.</p>
         <div class="hero-buttons">
-          <a href="#servicos" class="button button-dark"><span>Explorar serviços</span><span class="button-arrow" aria-hidden="true">↗</span></a>
-          <a href="#contacto" class="link-underline">Vamos conversar <span aria-hidden="true">↗</span></a>
+          <a href="#servicos" class="button button-dark"><span>Explorar serviços</span></a>
+          <a href="#contacto" class="link-underline">Vamos conversar</a>
         </div>
         <div class="hero-proof-grid" aria-label="Destaques da Cruza Sabedorias">
           <div class="hero-proof-card"><strong>6</strong><span>serviços principais</span></div>
@@ -39,7 +39,7 @@
       <div class="hero-caption"><span>CONHECIMENTO PARA DECIDIR</span><span>CONTABILIDADE QUE ACOMPANHA</span><span>PORTUGAL · 2026</span></div>
     </div>
     <div class="hero-visual" aria-label="Representação conceptual de análise e informação financeira">
-      <div class="visual-top"><span class="visual-symbol">✳</span><span>CS / FINANCIAL PERSPECTIVE</span><span>↗</span></div>
+      <div class="visual-top"><span class="visual-symbol">✳</span><span>CS / FINANCIAL PERSPECTIVE</span></div>
       <div class="visual-orbit orbit-one" aria-hidden="true"></div>
       <div class="visual-orbit orbit-two" aria-hidden="true"></div>
       <div class="visual-orbit orbit-three" aria-hidden="true"></div>
@@ -55,7 +55,7 @@
         </svg>
         <span class="chart-watermark">CLAREZA<br>EM CADA<br>DECISÃO.</span>
       </div>
-      <div class="visual-data-chip"><span class="chip-index">C / 01</span><strong>Perspetiva<br>em cada número.</strong><span class="chip-arrow" aria-hidden="true">↗</span></div>
+      <div class="visual-data-chip"><span class="chip-index">C / 01</span><strong>Perspetiva<br>em cada número.</strong></div>
       <div class="visual-note"><span>ABORDAGEM</span><strong>Escuta, análise e acompanhamento.</strong><p>Uma estrutura pensada para transformar informação técnica em orientação prática.</p></div>
       <div class="visual-bottom"><span>RIGOR / PROXIMIDADE / VISÃO</span><span>ILUSTRAÇÃO CONCEPTUAL</span></div>
     </div>
@@ -101,13 +101,13 @@
             [attr.aria-expanded]="expandedService() === service.id"
             [attr.aria-controls]="'service-detail-' + service.id"
             (click)="toggleService(service.id)">
-            <span>Quando procurar este apoio?</span><span aria-hidden="true">{{expandedService() === service.id ? '−' : '+'}}</span>
+            <span>Quando procurar este apoio?</span><span class="service-indicator" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" focusable="false"><path d="M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="service-indicator-vertical" d="M8 3v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           </button>
           <div class="service-detail-body" [id]="'service-detail-' + service.id" [attr.aria-hidden]="expandedService() !== service.id">
             <div class="service-detail-inner"><p>{{service.whenToAsk}}</p></div>
           </div>
         </div>
-        <button class="service-action" type="button" (click)="requestService(service)"><span>Falar sobre este serviço</span><span class="action-circle" aria-hidden="true">↗</span></button>
+        <button class="service-action" type="button" (click)="requestService(service)"><span>Falar sobre este serviço</span></button>
       </article>
       }
     </div>
@@ -117,7 +117,7 @@
   <section class="statement" csReveal>
     <div class="statement-index"><span>03 — A NOSSA VISÃO</span><span>✳</span></div>
     <h2>Mais do que cumprir<br>obrigações. <em>Compreender<br>possibilidades.</em></h2>
-    <div class="statement-bottom"><span>CRUZA SABEDORIAS</span><p>Quando a informação faz sentido, as decisões ganham outra dimensão.</p><span aria-hidden="true">↗</span></div>
+    <div class="statement-bottom"><span>CRUZA SABEDORIAS</span><p>Quando a informação faz sentido, as decisões ganham outra dimensão.</p></div>
   </section>
 
   <section class="profiles section-pad" id="para-quem">
@@ -129,7 +129,7 @@
         <span class="profile-eyebrow">{{profile.eyebrow}}</span>
         <h3>{{profile.title}}</h3>
         <p>{{profile.description}}</p>
-        <button class="profile-link" type="button" (click)="requestService(profile.service)">Vamos falar <span aria-hidden="true">↗</span></button>
+        <button class="profile-link" type="button" (click)="requestService(profile.service)">Vamos falar</button>
       </article>
       }
     </div>
@@ -151,7 +151,7 @@
             <span class="team-person-ring team-person-ring-outer"></span>
             <span class="team-person-ring team-person-ring-inner"></span>
             <span class="team-person-initials">{{member.initials}}</span>
-            <div class="team-person-art-bottom"><span>RIGOR &amp; PROXIMIDADE</span><span>↗</span></div>
+            <div class="team-person-art-bottom"><span>RIGOR &amp; PROXIMIDADE</span></div>
           </div>
           <div class="team-person-info">
             <span class="team-person-overline">{{member.index}} / A NOSSA EQUIPA</span>
@@ -162,7 +162,7 @@
               <p>{{member.story}}</p>
             </div>
             <a class="team-person-email" [href]="'mailto:' + member.email" [attr.aria-label]="'Enviar email a ' + member.name">
-              <span>{{member.email}}</span><span aria-hidden="true">↗</span>
+              <span>{{member.email}}</span>
             </a>
           </div>
         </article>
@@ -175,16 +175,16 @@
         <h3>Contabilidade certificada.</h3>
         <p>A Cruza Sabedorias trabalha em articulação com contabilista certificado inscrito na Ordem dos Contabilistas Certificados.</p>
       </div>
-      <a class="team-professional-link" href="#contacto">Falar com a equipa <span aria-hidden="true">↗</span></a>
+      <a class="team-professional-link" href="#contacto">Falar com a equipa</a>
     </aside>
   </section>
 
   <section class="method section-pad" id="metodo">
     <div class="method-head" csReveal><span class="section-kicker light"><i></i> 06 — A NOSSA ABORDAGEM</span><h2>Trabalhamos com números.<br><em>Começamos pelas pessoas.</em></h2><p>Um processo simples, pensado para trocar complexidade por clareza.</p></div>
     <div class="method-steps">
-      <div csReveal><span class="step-num">01</span><span class="step-mark" aria-hidden="true">↗</span><h3>Primeiro, ouvimos.</h3><p>Partilhe a sua atividade, contexto e principais necessidades.</p></div>
-      <div csReveal><span class="step-num">02</span><span class="step-mark" aria-hidden="true">✳</span><h3>Depois, analisamos.</h3><p>Identificamos o enquadramento e os serviços mais adequados à situação.</p></div>
-      <div csReveal><span class="step-num">03</span><span class="step-mark" aria-hidden="true">→</span><h3>Por fim, acompanhamos.</h3><p>Definimos em conjunto os próximos passos e as condições do apoio.</p></div>
+      <div csReveal><span class="step-num">01</span><h3>Primeiro, ouvimos.</h3><p>Partilhe a sua atividade, contexto e principais necessidades.</p></div>
+      <div csReveal><span class="step-num">02</span><h3>Depois, analisamos.</h3><p>Identificamos o enquadramento e os serviços mais adequados à situação.</p></div>
+      <div csReveal><span class="step-num">03</span><h3>Por fim, acompanhamos.</h3><p>Definimos em conjunto os próximos passos e as condições do apoio.</p></div>
     </div>
   </section>
 
@@ -200,7 +200,7 @@
               (click)="toggleFaq(idx)">
               <span class="faq-number">0{{idx + 1}}</span>
               <span class="faq-question">{{faq.q}}</span>
-              <span class="question-plus" aria-hidden="true">+</span>
+              <span class="question-plus" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" focusable="false"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
             </button>
           </h3>
           <div class="faq-answer" [id]="'faq-answer-' + idx" role="region"
@@ -235,11 +235,11 @@
       @for (member of teamMembers; track member.id) {
         <div class="footer-person-contact">
           <span>{{member.name}}</span>
-          <a [href]="'mailto:' + member.email">{{member.email}} <span aria-hidden="true">↗</span></a>
+          <a [href]="'mailto:' + member.email">{{member.email}}</a>
         </div>
       }
     </div>
     <div class="footer-legal"><span class="footer-heading">INFORMAÇÃO PROFISSIONAL</span><strong>Contabilista Certificado</strong><span>{{legal.name}}</span><span>Inscrição OCC n.º {{legal.occNumber}}</span></div>
   </div>
-  <div class="footer-bottom"><span>© {{year}} Cruza Sabedorias. Todos os direitos reservados.</span><a href="#inicio">VOLTAR AO INÍCIO ↑</a><span>RIGOR / CLAREZA / PROXIMIDADE</span></div>
+  <div class="footer-bottom"><span>© {{year}} Cruza Sabedorias. Todos os direitos reservados.</span><a href="#inicio">VOLTAR AO INÍCIO</a><span>RIGOR / CLAREZA / PROXIMIDADE</span></div>
 </footer>

@@ -4,7 +4,7 @@
     <h2>Uma conversa pode<br><em>mudar a perspetiva.</em></h2>
     <p>Conte-nos em que fase está. Seja uma questão fiscal, o início de um negócio ou a procura de acompanhamento financeiro, começamos por ouvir.</p>
     <div class="contact-aside">
-      <span class="aside-icon" aria-hidden="true">↗</span>
+
       <span>Sem formulários intermináveis.<br>O primeiro passo é simples.</span>
     </div>
   </div>
@@ -16,7 +16,7 @@
           <span class="contact-success-icon" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           <span class="contact-success-kicker">PEDIDO DE CONTACTO<br><strong>ENVIO CONFIRMADO</strong></span>
         </div>
-        <h3 id="contact-success-title">Pedido enviado com sucesso!</h3>
+        <h3 id="contact-success-title">Pedido enviado com sucesso</h3>
         <p>Obrigado pela confiança na Cruza Sabedorias. Recebemos o seu pedido de contacto.</p>
         <div class="contact-success-next">
           <h4>O que acontece agora?</h4>
@@ -25,7 +25,7 @@
             <li><span aria-hidden="true">02</span><p>Entraremos em contacto através dos dados que indicou para perceber como podemos ajudar.</p></li>
           </ol>
         </div>
-        <button class="button button-accent" type="button" (click)="startNewRequest()"><span>Enviar novo pedido</span><span aria-hidden="true">↗</span></button>
+        <button class="button button-accent" type="button" (click)="startNewRequest()"><span>Enviar novo pedido</span></button>
       </section>
     } @else {
     <form name="cruza-contactos" method="POST" [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="sending()" novalidate>
@@ -61,7 +61,7 @@
       <label class="check-consent"><input name="consent" type="checkbox" formControlName="consent" required><span>Autorizo que os dados que envio sejam utilizados para responder ao meu pedido de contacto. <a class="privacy-consent-link" href="#privacidade">Informação de privacidade</a> <strong>*</strong></span></label>
       <div class="bot-field" aria-hidden="true"><label>Não preencher<input name="bot-field" formControlName="bot-field" tabindex="-1" autocomplete="off"></label></div>
       <div class="form-footer">
-        <button class="button button-accent" type="submit" [disabled]="sending()"><span>{{ sending() ? 'A enviar…' : 'Enviar pedido' }}</span><span aria-hidden="true">↗</span></button>
+        <button class="button button-accent" type="submit" [disabled]="sending()"><span>{{ sending() ? 'A enviar…' : 'Enviar pedido' }}</span></button>
         <span class="form-footnote">* Campos obrigatórios</span>
       </div>
       @if(status()) { <p class="form-message" role="status" aria-live="polite">{{ status() }}</p> }
